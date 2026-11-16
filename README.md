@@ -12,16 +12,57 @@
 </p>
 
 <p align="center">
+  <a href="#configuration">Configuration</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/krate-apps/fleet">Fleet</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket">Official bucket</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md">All extensions</a> ·
   <a href="https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md">Create an extension</a>
+
 </p>
 
 ---
 
 <p align="center"><code>org.fleet.notifications</code> · official Fleet extension · SDK worker package</p>
+
+
+<!-- fleet-config:start -->
+## Configuration
+
+Turn this extension **on/off** with **Extensions → Activate / Deactivate**. There is no separate Enabled checkbox in settings; Apply only saves options. After a Fleet host upgrade, use **Reload workers** if RPC returns `extension worker not active`.
+
+### Parameters
+
+#### Notifications settings
+
+Turn on events, add channels with the visual builder (or Expert JSON).
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Poll interval (seconds) (`intervalSec`) | number | yes | How often the worker wakes up. Placeholder: `60` Advanced (under More options). |
+| Notifications on add (`notifyAdded`) | boolean | no | — |
+| Notifications on finish (`notifyFinished`) | boolean | no | — |
+| Notifications on remove (`notifyRemoved`) | boolean | no | — |
+| Notifications on error state (`notifyError`) | boolean | no | — |
+| Only label (empty = all) (`filterLabel`) | text | no | Placeholder: `tv` Advanced (under More options). |
+| Name regex filter (empty = all) (`filterNameRegex`) | text | no | Placeholder: `(?i)sample` Advanced (under More options). |
+| Min size MiB (0 = off) (`minSizeMB`) | number | no | Advanced (under More options). |
+| Max messages per window (`rateLimitMax`) | number | no | Advanced (under More options). |
+| Rate-limit window (seconds) (`rateLimitWindowSec`) | number | no | Advanced (under More options). |
+| added (`templateAdded`) | text | no | {name} {hash} {size} {label} {ratio} Placeholder: `{name} added ({size})` Advanced (under More options). |
+| finished (`templateFinished`) | text | no | {name} {hash} {size} {label} {ratio} Placeholder: `{name} finished` Advanced (under More options). |
+| removed (`templateRemoved`) | text | no | {name} {hash} {size} {label} {ratio} Placeholder: `{name} removed` Advanced (under More options). |
+| error (`templateError`) | text | no | {name} {hash} {size} {label} {ratio} Placeholder: `{name} error` Advanced (under More options). |
+| Channels (JSON lines — Expert) (`channelsText`) | textarea | yes | Also editable with the visual builder above. One JSON object per line: kind=ntfy\|gotify\|slack\|pushover\|email plus enabled, url/token/… Placeholder: `# one JSON object per line` Advanced (under More options). |
+
+### Actions
+
+| Action | Notes |
+| --- | --- |
+| Send test notification | Primary; Target: `global` |
+| Scan events now | Target: `global` |
+
+<!-- fleet-config:end -->
 
 ## Install
 
